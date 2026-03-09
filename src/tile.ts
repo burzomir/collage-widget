@@ -2,10 +2,12 @@ export function createTile({
   img,
   key,
   name,
+  onChange,
 }: {
   img: HTMLImageElement;
   key: string;
   name: string;
+  onChange?: (key: string, checked: boolean) => void;
 }): HTMLLabelElement {
   const label = document.createElement("label");
   label.className = "tile";
@@ -15,6 +17,12 @@ export function createTile({
   checkbox.className = "tile__checkbox";
   checkbox.name = name;
   checkbox.value = key;
+
+  if (onChange) {
+    checkbox.addEventListener("change", () => {
+      onChange(key, checkbox.checked);
+    });
+  }
 
   const checkmark = document.createElement("span");
   checkmark.className = "tile__checkmark";
