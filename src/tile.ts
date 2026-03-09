@@ -1,8 +1,12 @@
-export function createTile(
-  img: HTMLImageElement,
-  key: string,
-  name: string,
-): HTMLLabelElement {
+export function createTile({
+  img,
+  key,
+  name,
+}: {
+  img: HTMLImageElement;
+  key: string;
+  name: string;
+}): HTMLLabelElement {
   const label = document.createElement("label");
   label.className = "tile";
 
