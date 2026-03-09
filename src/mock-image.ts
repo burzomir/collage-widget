@@ -5,12 +5,8 @@ export function randomSize(): number {
 export function mockImage(
   ctx: OffscreenCanvasRenderingContext2D,
   width: number,
-  height: number
+  height: number,
 ): void {
-  ctx.strokeStyle = "#000";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(1, 1, width - 2, height - 2);
-
   const text = `${width}x${height}`;
   ctx.font = "20px sans-serif";
   ctx.textAlign = "center";
@@ -21,7 +17,7 @@ export function mockImage(
 export function renderToDataUrl(
   draw: (ctx: OffscreenCanvasRenderingContext2D) => void,
   width: number,
-  height: number
+  height: number,
 ): Promise<string> {
   const canvas = new OffscreenCanvas(width, height);
   const ctx = canvas.getContext("2d")!;
@@ -33,11 +29,13 @@ export function renderToDataUrl(
         reader.onload = () => resolve(reader.result as string);
         reader.onerror = reject;
         reader.readAsDataURL(blob);
-      })
+      }),
   );
 }
 
-export async function generateMockImgElements(n: number): Promise<HTMLImageElement[]> {
+export async function generateMockImgElements(
+  n: number,
+): Promise<HTMLImageElement[]> {
   const urls = await generateMockImages(n);
   return urls.map((src) => {
     const img = document.createElement("img");
@@ -51,7 +49,11 @@ export function generateMockImages(n: number): Promise<string[]> {
     Array.from({ length: n }, () => {
       const width = randomSize();
       const height = randomSize();
-      return renderToDataUrl((ctx) => mockImage(ctx, width, height), width, height);
-    })
+      return renderToDataUrl(
+        (ctx) => mockImage(ctx, width, height),
+        width,
+        height,
+      );
+    }),
   );
 }
