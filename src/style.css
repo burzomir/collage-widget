@@ -34,6 +34,7 @@ body {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 8px;
 }
 
 img {
@@ -73,4 +74,42 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
+}
+
+.tile {
+  position: relative;
+  cursor: pointer;
+  display: block;
+  overflow: hidden;
+  border: 1px solid gray;
+}
+
+.tile__checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.tile__checkmark {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.tile__checkbox:checked ~ .tile__checkmark {
+  opacity: 1;
+  background: #646cff;
 }
