@@ -1,29 +1,18 @@
-import { generateMockImgElements } from "./mock-image";
-import { createGallery } from "./gallery";
-import { createPreview } from "./preview";
+import { generateMockImages } from "./mock-image";
+import { init, update } from "./model";
+import "./view/gallery";
+import "./view/preview";
+import type { GalleryElement } from "./view/gallery";
+import type { PreviewElement } from "./view/preview";
 import "./style.css";
 
-const appContainer = document.querySelector<HTMLDivElement>("#app");
+const galleryEl = document.querySelector<GalleryElement>("gallery-element")!;
+const previewEl = document.querySelector<PreviewElement>("preview-element")!;
 
-const imgs = await generateMockImgElements(50);
+const urls = await generateMockImages(50);
+const images = urls.map((url, i) => ({ id: String(i), url }));
 
-const { element: preview, update: updatePreview } = createPreview({
-  imgs,
-  onDeselect: (key) => {
-    const checkbox = gallery.querySelector<HTMLInputElement>(
-      `input.tile__checkbox[value="${key}"]`
-    );
-    if (checkbox) {
-      checkbox.checked = false;
-      checkbox.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-  },
-});
-const gallery = createGallery({
-  imgs,
-  selectLimit: 5,
-  onChange: (keys) => updatePreview(keys),
-});
+const model = update(init(), { type: "GotImages", images });
 
-appContainer?.appendChild(preview);
-appContainer?.appendChild(gallery);
+galleryEl.model = model;
+previewEl.model = model;
