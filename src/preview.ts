@@ -1,4 +1,10 @@
-export function createPreview({ imgs }: { imgs: HTMLImageElement[] }): {
+export function createPreview({
+  imgs,
+  onDeselect,
+}: {
+  imgs: HTMLImageElement[];
+  onDeselect: (key: string) => void;
+}): {
   element: HTMLDivElement;
   update: (keys: string[]) => void;
 } {
@@ -10,9 +16,21 @@ export function createPreview({ imgs }: { imgs: HTMLImageElement[] }): {
     keys.forEach((key) => {
       const img = imgs[Number(key)];
       if (!img) return;
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "preview__item";
+
       const clone = img.cloneNode() as HTMLImageElement;
       clone.className = "preview__img";
-      container.appendChild(clone);
+
+      const btn = document.createElement("button");
+      btn.className = "preview__remove";
+      btn.textContent = "✕";
+      btn.addEventListener("click", () => onDeselect(key));
+
+      wrapper.appendChild(clone);
+      wrapper.appendChild(btn);
+      container.appendChild(wrapper);
     });
   }
 
