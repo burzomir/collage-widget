@@ -15,7 +15,7 @@ export class PreviewElement extends HTMLElement {
 
   private render(): void {
     if (!this._model) return;
-    const { images, selected } = this._model;
+    const { images, selected, swapping } = this._model;
 
     this.innerHTML = "";
 
@@ -26,7 +26,7 @@ export class PreviewElement extends HTMLElement {
       if (!image) continue;
 
       const wrapper = document.createElement("div");
-      wrapper.className = "preview__item";
+      wrapper.className = "preview__item" + (swapping === id ? " preview__item--swapping" : "");
       wrapper.draggable = true;
 
       const img = document.createElement("img");
