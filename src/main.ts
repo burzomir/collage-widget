@@ -8,7 +8,7 @@ import { GalleryEvent } from "./event";
 import { images } from "./data";
 
 const galleryEl = document.querySelector<GalleryElement>("gallery-element")!;
-const previewEl = document.querySelector<PreviewElement>("preview-element")!;
+const previewEl = document.querySelector<PreviewElement>("selection-element")!;
 
 let model = init();
 

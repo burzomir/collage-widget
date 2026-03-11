@@ -118,4 +118,4 @@ export class PreviewElement extends HTMLElement {
   }
 }
 
-customElements.define("preview-element", PreviewElement);
+customElements.define("selection-element", PreviewElement);

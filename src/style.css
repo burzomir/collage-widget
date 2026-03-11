@@ -90,7 +90,7 @@ button:focus-visible {
   }
 }
 
-preview-element {
+selection-element {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
