@@ -1,7 +1,7 @@
 import { GalleryEvent } from "../event";
 import type { Model } from "../model";
 
-export class PreviewModalElement extends HTMLElement {
+export class PreviewElement extends HTMLElement {
   private _model: Model | null = null;
   private dialog: HTMLDialogElement;
 
@@ -45,4 +45,4 @@ export class PreviewModalElement extends HTMLElement {
   }
 }
 
-customElements.define("preview-element", PreviewModalElement);
+customElements.define("preview-element", PreviewElement);
