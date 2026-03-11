@@ -246,6 +246,30 @@ preview-element dialog {
   box-sizing: border-box;
 }
 
+preview-element dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.preview__controls {
+  flex-shrink: 0;
+  padding: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.preview__scroll-wrapper {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+}
+
+.preview__canvas {
+  display: block;
+}
+
 .tile {
   position: relative;
   cursor: pointer;
