@@ -4,6 +4,7 @@ export type Model = {
   images: Record<string, Image>;
   selected: string[];
   swapping: string | null;
+  selectionLimit: number;
 };
 
 export type Msg =
@@ -15,14 +16,15 @@ export type Msg =
   | { type: "SwappingFinished"; id: string }
   | { type: "SwappingCancelled" };
 
-export function init(): Model {
-  return { images: {}, selected: [], swapping: null };
+export function init(selectionLimit = 5): Model {
+  return { images: {}, selected: [], swapping: null, selectionLimit };
 }
 
 export function update(model: Model, msg: Msg): Model {
   switch (msg.type) {
     case "ImageSelected":
       if (model.selected.includes(msg.id)) return model;
+      if (model.selectionLimit !== null && model.selected.length >= model.selectionLimit) return model;
       return { ...model, selected: [...model.selected, msg.id] };
 
     case "ImageDeselected":
