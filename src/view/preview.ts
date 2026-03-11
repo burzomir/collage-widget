@@ -33,6 +33,13 @@ export class PreviewElement extends HTMLElement {
       img.src = image.url;
       img.className = "preview__img";
 
+      const swapBtn = document.createElement("button");
+      swapBtn.className = "preview__swap";
+      swapBtn.textContent = "⇄";
+      swapBtn.addEventListener("click", () => {
+        this.dispatchEvent(new GalleryEvent({ type: "SwappingStarted", id }));
+      });
+
       const btn = document.createElement("button");
       btn.className = "preview__remove";
       btn.textContent = "✕";
@@ -41,6 +48,7 @@ export class PreviewElement extends HTMLElement {
       });
 
       wrapper.appendChild(img);
+      wrapper.appendChild(swapBtn);
       wrapper.appendChild(btn);
       container.appendChild(wrapper);
     }

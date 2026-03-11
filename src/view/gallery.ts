@@ -36,7 +36,9 @@ export class GalleryElement extends HTMLElement {
         name: "gallery",
         onChange: (key, checked) => {
           let msg: Msg;
-          if (checked) {
+          if (this._model?.swapping) {
+            msg = { type: "SwappingFinished", id: key };
+          } else if (checked) {
             msg = { type: "ImageSelected", id: key };
           } else {
             msg = { type: "ImageDeselected", id: key };
