@@ -1,6 +1,12 @@
 import { GalleryEvent } from "../event";
 import type { Model } from "../model";
 
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    document.dispatchEvent(new GalleryEvent({ type: "SwappingCancelled" }));
+  }
+});
+
 export class PreviewElement extends HTMLElement {
   private _model: Model | null = null;
 
@@ -26,7 +32,8 @@ export class PreviewElement extends HTMLElement {
       if (!image) continue;
 
       const wrapper = document.createElement("div");
-      wrapper.className = "preview__item" + (swapping === id ? " preview__item--swapping" : "");
+      wrapper.className =
+        "preview__item" + (swapping === id ? " preview__item--swapping" : "");
       wrapper.draggable = true;
 
       const img = document.createElement("img");
@@ -37,12 +44,18 @@ export class PreviewElement extends HTMLElement {
       swapBtn.className = "preview__swap";
       swapBtn.textContent = "⇄";
       swapBtn.addEventListener("click", () => {
-        this.dispatchEvent(new GalleryEvent({ type: "SwappingStarted", id }));
+        if (swapping === id) {
+          this.dispatchEvent(new GalleryEvent({ type: "SwappingCancelled" }));
+        } else {
+          this.dispatchEvent(new GalleryEvent({ type: "SwappingStarted", id }));
+        }
       });
 
       const pill = document.createElement("div");
       pill.className = "preview__pill";
-      pill.addEventListener("mousedown", () => { dragFromPill = true; });
+      pill.addEventListener("mousedown", () => {
+        dragFromPill = true;
+      });
 
       const btn = document.createElement("button");
       btn.className = "preview__remove";
@@ -51,10 +64,15 @@ export class PreviewElement extends HTMLElement {
         this.dispatchEvent(new GalleryEvent({ type: "ImageDeselected", id }));
       });
 
-      wrapper.addEventListener("mouseup", () => { dragFromPill = false; });
+      wrapper.addEventListener("mouseup", () => {
+        dragFromPill = false;
+      });
 
       wrapper.addEventListener("dragstart", (e) => {
-        if (!dragFromPill) { e.preventDefault(); return; }
+        if (!dragFromPill) {
+          e.preventDefault();
+          return;
+        }
         e.dataTransfer!.setData("text/plain", id);
         wrapper.classList.add("preview__item--dragging");
       });
@@ -64,14 +82,22 @@ export class PreviewElement extends HTMLElement {
         wrapper.classList.remove("preview__item--dragging");
       });
 
-      wrapper.addEventListener("dragover", (e) => { e.preventDefault(); });
+      wrapper.addEventListener("dragover", (e) => {
+        e.preventDefault();
+      });
 
       wrapper.addEventListener("drop", (e) => {
         e.preventDefault();
         const sourceId = e.dataTransfer!.getData("text/plain");
         if (!this._model) return;
         const targetIndex = this._model.selected.indexOf(id);
-        this.dispatchEvent(new GalleryEvent({ type: "ImageDropped", id: sourceId, index: targetIndex }));
+        this.dispatchEvent(
+          new GalleryEvent({
+            type: "ImageDropped",
+            id: sourceId,
+            index: targetIndex,
+          }),
+        );
       });
 
       wrapper.appendChild(img);
