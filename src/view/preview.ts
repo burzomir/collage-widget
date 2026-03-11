@@ -27,6 +27,9 @@ export class PreviewElement extends HTMLElement {
 
     let dragFromPill = false;
 
+    const items = document.createElement("div");
+    items.className = "preview__items";
+
     for (const id of selected) {
       const image = images[id];
       if (!image) continue;
@@ -104,8 +107,14 @@ export class PreviewElement extends HTMLElement {
       wrapper.appendChild(swapBtn);
       wrapper.appendChild(pill);
       wrapper.appendChild(btn);
-      this.appendChild(wrapper);
+      items.appendChild(wrapper);
     }
+
+    const controls = document.createElement("div");
+    controls.className = "preview__controls";
+
+    this.appendChild(items);
+    this.appendChild(controls);
   }
 }
 
