@@ -1,0 +1,1 @@
+Only do what asked for. Ignore files unrelated to a task.
