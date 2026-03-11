@@ -25,6 +25,16 @@ export class PreviewElement extends HTMLElement {
       this.dispatchEvent(new GalleryEvent({ type: "PreviewClosed" }));
     });
 
+    const downloadBtn = document.createElement("button");
+    downloadBtn.textContent = "Download";
+    downloadBtn.addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.download = "collage.png";
+      link.href = this.canvas.toDataURL("image/png");
+      link.click();
+    });
+
+    controls.appendChild(downloadBtn);
     controls.appendChild(closeBtn);
 
     this.scrollWrapper = document.createElement("div");
