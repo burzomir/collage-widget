@@ -263,11 +263,12 @@ preview-element dialog[open] {
   min-height: 0;
   overflow: auto;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .preview__canvas {
   display: block;
+  margin: auto;
 }
 
 .tile {

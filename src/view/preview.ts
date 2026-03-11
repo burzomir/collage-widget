@@ -6,6 +6,7 @@ export class PreviewElement extends HTMLElement {
   private dialog: HTMLDialogElement;
   private canvas: HTMLCanvasElement;
   private scrollWrapper: HTMLDivElement;
+  private scaleFactor: number = 1;
 
   constructor() {
     super();
@@ -28,6 +29,27 @@ export class PreviewElement extends HTMLElement {
 
     this.scrollWrapper = document.createElement("div");
     this.scrollWrapper.className = "preview__scroll-wrapper";
+
+    this.scrollWrapper.addEventListener("wheel", (e: WheelEvent) => {
+      if (!e.shiftKey || e.deltaY === 0) return;
+      e.preventDefault();
+      const ZOOM_STEP = 1.05;
+
+      // Record which canvas pixel is under the cursor before zooming
+      const canvasRect = this.canvas.getBoundingClientRect();
+      const pixelX = (e.clientX - canvasRect.left) / this.scaleFactor;
+      const pixelY = (e.clientY - canvasRect.top) / this.scaleFactor;
+
+      this.scaleFactor = e.deltaY < 0
+        ? Math.min(10, this.scaleFactor * ZOOM_STEP)
+        : Math.max(0.1, this.scaleFactor / ZOOM_STEP);
+      this.applyScale();
+
+      // Scroll so the same canvas pixel stays under the cursor
+      const newCanvasRect = this.canvas.getBoundingClientRect();
+      this.scrollWrapper.scrollLeft += (newCanvasRect.left + pixelX * this.scaleFactor) - e.clientX;
+      this.scrollWrapper.scrollTop += (newCanvasRect.top + pixelY * this.scaleFactor) - e.clientY;
+    }, { passive: false });
 
     this.canvas = document.createElement("canvas");
     this.canvas.className = "preview__canvas";
@@ -97,6 +119,21 @@ export class PreviewElement extends HTMLElement {
       ctx.drawImage(imgs[i], x, 0, scaledWidths[i], maxHeight);
       x += scaledWidths[i];
     }
+
+    this.fitToWrapper();
+  }
+
+  private applyScale(): void {
+    this.canvas.style.width = `${Math.round(this.canvas.width * this.scaleFactor)}px`;
+    this.canvas.style.height = `${Math.round(this.canvas.height * this.scaleFactor)}px`;
+  }
+
+  private fitToWrapper(): void {
+    const wrapperWidth = this.scrollWrapper.clientWidth;
+    const wrapperHeight = this.scrollWrapper.clientHeight;
+    if (wrapperWidth === 0 || wrapperHeight === 0) return;
+    this.scaleFactor = Math.min(wrapperWidth / this.canvas.width, wrapperHeight / this.canvas.height);
+    this.applyScale();
   }
 }
 
