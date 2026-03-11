@@ -19,9 +19,6 @@ export class PreviewElement extends HTMLElement {
 
     this.innerHTML = "";
 
-    const container = document.createElement("div");
-    container.className = "preview";
-
     let dragFromPill = false;
 
     for (const id of selected) {
@@ -81,10 +78,8 @@ export class PreviewElement extends HTMLElement {
       wrapper.appendChild(swapBtn);
       wrapper.appendChild(pill);
       wrapper.appendChild(btn);
-      container.appendChild(wrapper);
+      this.appendChild(wrapper);
     }
-
-    this.appendChild(container);
   }
 }
 

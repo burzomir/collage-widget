@@ -20,9 +20,6 @@ export class GalleryElement extends HTMLElement {
 
     this.innerHTML = "";
 
-    const wrapper = document.createElement("div");
-    wrapper.className = "gallery-container";
-
     const container = document.createElement("div");
     container.className = "gallery";
 
@@ -54,8 +51,7 @@ export class GalleryElement extends HTMLElement {
       container.appendChild(tile);
     }
 
-    wrapper.appendChild(container);
-    this.appendChild(wrapper);
+    this.appendChild(container);
   }
 }
 

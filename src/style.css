@@ -40,7 +40,7 @@ body {
   flex-direction: column;
 }
 
-.gallery-container {
+gallery-element {
   flex: 1;
   overflow-y: auto;
 }
@@ -90,7 +90,7 @@ button:focus-visible {
   }
 }
 
-.preview {
+preview-element {
   display: flex;
   flex-direction: row;
   overflow-x: auto;
