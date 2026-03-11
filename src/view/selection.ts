@@ -37,7 +37,8 @@ export class SelectionElement extends HTMLElement {
       this._controlsContainer = document.createElement("div");
       this._controlsContainer.className = "selection__controls";
       const openBtn = document.createElement("button");
-      openBtn.textContent = "Open preview";
+      openBtn.className = "selection__open-preview";
+      openBtn.textContent = "⛶";
       openBtn.addEventListener("click", () => {
         this.dispatchEvent(new GalleryEvent({ type: "PreviewOpened" }));
       });
