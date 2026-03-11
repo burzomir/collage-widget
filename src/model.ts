@@ -5,6 +5,7 @@ export type Model = {
   selected: string[];
   swapping: string | null;
   selectionLimit: number;
+  previewOpen: boolean;
 };
 
 export type Msg =
@@ -14,10 +15,12 @@ export type Msg =
   | { type: "ImageDropped"; id: string; index: number }
   | { type: "SwappingStarted"; id: string }
   | { type: "SwappingFinished"; id: string }
-  | { type: "SwappingCancelled" };
+  | { type: "SwappingCancelled" }
+  | { type: "PreviewOpened" }
+  | { type: "PreviewClosed" };
 
 export function init(selectionLimit = 5): Model {
-  return { images: {}, selected: [], swapping: null, selectionLimit };
+  return { images: {}, selected: [], swapping: null, selectionLimit, previewOpen: false };
 }
 
 export function update(model: Model, msg: Msg): Model {
@@ -59,5 +62,11 @@ export function update(model: Model, msg: Msg): Model {
 
     case "SwappingCancelled":
       return { ...model, swapping: null };
+
+    case "PreviewOpened":
+      return { ...model, previewOpen: true };
+
+    case "PreviewClosed":
+      return { ...model, previewOpen: false };
   }
 }

@@ -113,6 +113,13 @@ export class PreviewElement extends HTMLElement {
     const controls = document.createElement("div");
     controls.className = "preview__controls";
 
+    const openBtn = document.createElement("button");
+    openBtn.textContent = "Open preview";
+    openBtn.addEventListener("click", () => {
+      this.dispatchEvent(new GalleryEvent({ type: "PreviewOpened" }));
+    });
+    controls.appendChild(openBtn);
+
     this.appendChild(items);
     this.appendChild(controls);
   }
