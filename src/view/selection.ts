@@ -7,7 +7,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-export class PreviewElement extends HTMLElement {
+export class SelectionElement extends HTMLElement {
   private _model: Model | null = null;
 
   set model(value: Model) {
@@ -28,7 +28,7 @@ export class PreviewElement extends HTMLElement {
     let dragFromPill = false;
 
     const items = document.createElement("div");
-    items.className = "preview__items";
+    items.className = "selection__items";
 
     for (const id of selected) {
       const image = images[id];
@@ -36,15 +36,15 @@ export class PreviewElement extends HTMLElement {
 
       const wrapper = document.createElement("div");
       wrapper.className =
-        "preview__item" + (swapping === id ? " preview__item--swapping" : "");
+        "selection__item" + (swapping === id ? " selection__item--swapping" : "");
       wrapper.draggable = true;
 
       const img = document.createElement("img");
       img.src = image.url;
-      img.className = "preview__img";
+      img.className = "selection__img";
 
       const swapBtn = document.createElement("button");
-      swapBtn.className = "preview__swap";
+      swapBtn.className = "selection__swap";
       swapBtn.textContent = "⇄";
       swapBtn.addEventListener("click", () => {
         if (swapping === id) {
@@ -55,13 +55,13 @@ export class PreviewElement extends HTMLElement {
       });
 
       const pill = document.createElement("div");
-      pill.className = "preview__pill";
+      pill.className = "selection__pill";
       pill.addEventListener("mousedown", () => {
         dragFromPill = true;
       });
 
       const btn = document.createElement("button");
-      btn.className = "preview__remove";
+      btn.className = "selection__remove";
       btn.textContent = "✕";
       btn.addEventListener("click", () => {
         this.dispatchEvent(new GalleryEvent({ type: "ImageDeselected", id }));
@@ -77,12 +77,12 @@ export class PreviewElement extends HTMLElement {
           return;
         }
         e.dataTransfer!.setData("text/plain", id);
-        wrapper.classList.add("preview__item--dragging");
+        wrapper.classList.add("selection__item--dragging");
       });
 
       wrapper.addEventListener("dragend", () => {
         dragFromPill = false;
-        wrapper.classList.remove("preview__item--dragging");
+        wrapper.classList.remove("selection__item--dragging");
       });
 
       wrapper.addEventListener("dragover", (e) => {
@@ -111,7 +111,7 @@ export class PreviewElement extends HTMLElement {
     }
 
     const controls = document.createElement("div");
-    controls.className = "preview__controls";
+    controls.className = "selection__controls";
 
     const openBtn = document.createElement("button");
     openBtn.textContent = "Open preview";
@@ -125,4 +125,4 @@ export class PreviewElement extends HTMLElement {
   }
 }
 
-customElements.define("selection-element", PreviewElement);
+customElements.define("selection-element", SelectionElement);
