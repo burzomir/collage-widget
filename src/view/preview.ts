@@ -1,3 +1,4 @@
+import { GalleryEvent } from "../event";
 import type { Model } from "../model";
 
 export class PreviewElement extends HTMLElement {
@@ -35,6 +36,9 @@ export class PreviewElement extends HTMLElement {
       const btn = document.createElement("button");
       btn.className = "preview__remove";
       btn.textContent = "✕";
+      btn.addEventListener("click", () => {
+        this.dispatchEvent(new GalleryEvent({ type: "ImageDeselected", id }));
+      });
 
       wrapper.appendChild(img);
       wrapper.appendChild(btn);

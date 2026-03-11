@@ -7,7 +7,7 @@ export function createTile({
   img: HTMLImageElement;
   key: string;
   name: string;
-  onChange?: (key: string, checked: boolean) => void;
+  onChange: (key: string, checked: boolean) => void;
 }): HTMLLabelElement {
   const label = document.createElement("label");
   label.className = "tile";

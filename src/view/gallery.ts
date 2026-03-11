@@ -1,4 +1,5 @@
-import type { Model } from "../model";
+import { GalleryEvent } from "../event";
+import type { Model, Msg } from "../model";
 import { createTile } from "./tile";
 
 export class GalleryElement extends HTMLElement {
@@ -29,8 +30,23 @@ export class GalleryElement extends HTMLElement {
       const img = document.createElement("img");
       img.src = image.url;
 
-      const tile = createTile({ img, key: image.id, name: "gallery" });
-      const checkbox = tile.querySelector<HTMLInputElement>("input.tile__checkbox")!;
+      const tile = createTile({
+        img,
+        key: image.id,
+        name: "gallery",
+        onChange: (key, checked) => {
+          let msg: Msg;
+          if (checked) {
+            msg = { type: "ImageSelected", id: key };
+          } else {
+            msg = { type: "ImageDeselected", id: key };
+          }
+          this.dispatchEvent(new GalleryEvent(msg));
+        },
+      });
+      const checkbox = tile.querySelector<HTMLInputElement>(
+        "input.tile__checkbox",
+      )!;
       checkbox.checked = selected.includes(image.id);
 
       container.appendChild(tile);

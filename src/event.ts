@@ -2,7 +2,7 @@ import type { Msg } from "./model";
 
 export class GalleryEvent extends CustomEvent<Msg> {
   constructor(msg: Msg) {
-    super("gallerymsg", { detail: msg });
+    super("gallerymsg", { detail: msg, bubbles: true });
   }
 }
 
