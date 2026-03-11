@@ -1,5 +1,5 @@
 import type { Model } from "../model";
-import { createTile } from "../tile";
+import { createTile } from "./tile";
 
 export class GalleryElement extends HTMLElement {
   private _model: Model | null = null;
