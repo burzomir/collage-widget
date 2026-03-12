@@ -296,6 +296,11 @@ preview-element dialog[open] {
   aspect-ratio: 1;
 }
 
+.tile:has(:focus-visible) {
+  outline: 3px solid #646cff;
+  outline-offset: -3px;
+}
+
 .tile__checkbox {
   position: absolute;
   opacity: 0;
