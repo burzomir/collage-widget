@@ -44,7 +44,6 @@ export class TabGroupElement extends HTMLElement {
       btn.id = id;
       btn.textContent = title;
       btn.addEventListener("click", () => {
-        this.selectedTab = id;
         this.dispatchEvent(
           new CustomEvent("tabselected", {
             detail: { tabId: id },
@@ -70,14 +69,14 @@ export class TabGroupElement extends HTMLElement {
 
     this.appendChild(this._tabBar);
     this.appendChild(this._tabContent);
-    if (this._selectedTab === null && tabs.length > 0) {
-      this._selectedTab = tabs[0].id;
-    }
     this.updateVisibility();
   }
 
   private updateVisibility(): void {
-    if (!this._tabContent) return;
+    if (!this._tabBar || !this._tabContent) return;
+    for (const btn of this._tabBar.querySelectorAll<HTMLButtonElement>("button")) {
+      btn.setAttribute("aria-selected", String(btn.id === this._selectedTab));
+    }
     for (const el of this._tabContent.querySelectorAll<HTMLElement>(":scope > [data-tab-id]")) {
       el.style.display = this._selectedTab === el.dataset.tabId ? "" : "none";
     }

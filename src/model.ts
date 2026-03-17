@@ -1,10 +1,16 @@
 export type Image = { id: string; url: string };
 
+export enum Tab {
+  Gallery = "gallery",
+  Preview = "preview",
+}
+
 export type Model = {
   images: Record<string, Image>;
   selected: string[];
   swapping: string | null;
   selectionLimit: number;
+  selectedTab: Tab;
 };
 
 export type Msg =
@@ -14,10 +20,11 @@ export type Msg =
   | { type: "ImageDropped"; id: string; index: number }
   | { type: "SwappingStarted"; id: string }
   | { type: "SwappingFinished"; id: string }
-  | { type: "SwappingCancelled" };
+  | { type: "SwappingCancelled" }
+  | { type: "TabSelected"; tab: Tab };
 
 export function init(selectionLimit = 5): Model {
-  return { images: {}, selected: [], swapping: null, selectionLimit };
+  return { images: {}, selected: [], swapping: null, selectionLimit, selectedTab: Tab.Gallery };
 }
 
 export function update(model: Model, msg: Msg): Model {
@@ -59,5 +66,8 @@ export function update(model: Model, msg: Msg): Model {
 
     case "SwappingCancelled":
       return { ...model, swapping: null };
+
+    case "TabSelected":
+      return { ...model, selectedTab: msg.tab };
   }
 }
