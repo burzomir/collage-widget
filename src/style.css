@@ -234,35 +234,23 @@ selection-element {
   gap: 8px;
 }
 
-.selection__open-preview {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(255, 255, 255, 0.15);
-  color: white;
+preview-element {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  cursor: pointer;
-}
-.selection__open-preview:hover {
-  background: rgba(255, 255, 255, 0.3);
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 
-preview-element dialog {
-  width: 100vw;
-  height: 100vh;
-  max-width: 100vw;
-  max-height: 100vh;
-  margin: 0;
-  padding: 0;
-  border: none;
-  box-sizing: border-box;
+tab-group-element {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
-preview-element dialog[open] {
+.tab-content {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }

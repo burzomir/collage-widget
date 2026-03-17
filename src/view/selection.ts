@@ -11,7 +11,6 @@ export class SelectionElement extends HTMLElement {
   private _model: Model | null = null;
   private _wrappers: Map<string, HTMLDivElement> = new Map();
   private _itemsContainer: HTMLDivElement | null = null;
-  private _controlsContainer: HTMLDivElement | null = null;
   private _dragFromPill = false;
 
   set model(value: Model) {
@@ -31,19 +30,6 @@ export class SelectionElement extends HTMLElement {
       this._itemsContainer = document.createElement("div");
       this._itemsContainer.className = "selection__items";
       this.appendChild(this._itemsContainer);
-    }
-
-    if (!this._controlsContainer) {
-      this._controlsContainer = document.createElement("div");
-      this._controlsContainer.className = "selection__controls";
-      const openBtn = document.createElement("button");
-      openBtn.className = "selection__open-preview";
-      openBtn.textContent = "⛶";
-      openBtn.addEventListener("click", () => {
-        this.dispatchEvent(new GalleryEvent({ type: "PreviewOpened" }));
-      });
-      this._controlsContainer.appendChild(openBtn);
-      this.appendChild(this._controlsContainer);
     }
 
     for (const [id, wrapper] of this._wrappers) {

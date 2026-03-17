@@ -11,8 +11,8 @@ import { GalleryEvent } from "./event";
 import { images } from "./data";
 
 const galleryEl = document.querySelector<GalleryElement>("gallery-element")!;
-const previewEl = document.querySelector<SelectionElement>("selection-element")!;
-const previewModalEl = document.querySelector<PreviewElement>("preview-element")!;
+const selectionEl = document.querySelector<SelectionElement>("selection-element")!;
+const previewEl = document.querySelector<PreviewElement>("preview-element")!;
 
 let model = init();
 
@@ -23,8 +23,8 @@ document.addEventListener("gallerymsg", (event) => {
   const msg = event.detail;
   model = update(model, msg);
   galleryEl.model = model;
+  selectionEl.model = model;
   previewEl.model = model;
-  previewModalEl.model = model;
 
   const urlParams = new URLSearchParams(window.location.search);
   if (model.selected.length > 0) {

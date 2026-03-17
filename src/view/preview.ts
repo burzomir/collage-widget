@@ -1,29 +1,16 @@
-import { GalleryEvent } from "../event";
 import type { Model } from "../model";
 
 export class PreviewElement extends HTMLElement {
   private _model: Model | null = null;
-  private dialog: HTMLDialogElement;
   private canvas: HTMLCanvasElement;
   private scrollWrapper: HTMLDivElement;
   private scaleFactor: number = 1;
 
   constructor() {
     super();
-    this.dialog = document.createElement("dialog");
 
     const controls = document.createElement("div");
     controls.className = "preview__controls";
-
-    const closeBtn = document.createElement("button");
-    closeBtn.textContent = "Close";
-    closeBtn.addEventListener("click", () => {
-      this.dispatchEvent(new GalleryEvent({ type: "PreviewClosed" }));
-    });
-
-    this.dialog.addEventListener("cancel", () => {
-      this.dispatchEvent(new GalleryEvent({ type: "PreviewClosed" }));
-    });
 
     const downloadBtn = document.createElement("button");
     downloadBtn.textContent = "Download";
@@ -35,7 +22,6 @@ export class PreviewElement extends HTMLElement {
     });
 
     controls.appendChild(downloadBtn);
-    controls.appendChild(closeBtn);
 
     this.scrollWrapper = document.createElement("div");
     this.scrollWrapper.className = "preview__scroll-wrapper";
@@ -65,28 +51,29 @@ export class PreviewElement extends HTMLElement {
     this.canvas.className = "preview__canvas";
 
     this.scrollWrapper.appendChild(this.canvas);
-    this.dialog.appendChild(controls);
-    this.dialog.appendChild(this.scrollWrapper);
-    this.appendChild(this.dialog);
+    this.appendChild(controls);
+    this.appendChild(this.scrollWrapper);
   }
 
-  set open(value: boolean) {
-    if (value) {
-      this.dialog.showModal();
-    } else {
-      this.dialog.close();
+  private _onTabSelected = (e: Event) => {
+    const { tabId } = (e as CustomEvent<{ tabId: string }>).detail;
+    if (tabId === "preview" && this.canvas.width > 0) {
+      requestAnimationFrame(() => this.fitToWrapper());
     }
+  };
+
+  connectedCallback() {
+    document.addEventListener("tabselected", this._onTabSelected);
   }
 
-  get open(): boolean {
-    return this.dialog.open;
+  disconnectedCallback() {
+    document.removeEventListener("tabselected", this._onTabSelected);
   }
 
   set model(value: Model) {
-    const wasOpen = this._model?.previewOpen ?? false;
+    const prevSelected = this._model?.selected;
     this._model = value;
-    this.open = value.previewOpen;
-    if (value.previewOpen && !wasOpen) {
+    if (value.selected !== prevSelected) {
       this.renderCollage();
     }
   }
