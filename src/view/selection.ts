@@ -56,7 +56,7 @@ export class SelectionElement extends HTMLElement {
         swapBtn.className = "selection__swap";
         swapBtn.textContent = "⇄";
         swapBtn.addEventListener("click", () => {
-          if (this._model?.swapping === id) {
+          if (this._model?.swapping?.key === id) {
             this.dispatchEvent(new GalleryEvent({ type: "SwappingCancelled" }));
           } else {
             this.dispatchEvent(new GalleryEvent({ type: "SwappingStarted", id }));
@@ -121,7 +121,7 @@ export class SelectionElement extends HTMLElement {
       }
 
       const wrapper = this._wrappers.get(id)!;
-      wrapper.classList.toggle("selection__item--swapping", swapping === id);
+      wrapper.classList.toggle("selection__item--swapping", swapping?.key === id);
       this._itemsContainer.appendChild(wrapper);
     }
   }

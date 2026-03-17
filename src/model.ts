@@ -8,7 +8,7 @@ export enum Tab {
 export type Model = {
   images: Record<string, Image>;
   selected: string[];
-  swapping: string | null;
+  swapping: { key: string; tab: Tab } | null;
   selectionLimit: number;
   selectedTab: Tab;
 };
@@ -51,21 +51,22 @@ export function update(model: Model, msg: Msg): Model {
     }
 
     case "SwappingStarted":
-      return { ...model, swapping: msg.id };
+      return { ...model, swapping: { key: msg.id, tab: model.selectedTab }, selectedTab: Tab.Gallery };
 
     case "SwappingFinished": {
       if (model.swapping === null) return model;
-      const swappingId = model.swapping;
+      const swappingId = model.swapping.key;
+      const originTab = model.swapping.tab;
       const selected = model.selected.map((id) => {
         if (id === swappingId) return msg.id;
         if (id === msg.id) return swappingId;
         return id;
       });
-      return { ...model, selected, swapping: null };
+      return { ...model, selected, swapping: null, selectedTab: originTab };
     }
 
     case "SwappingCancelled":
-      return { ...model, swapping: null };
+      return { ...model, swapping: null, selectedTab: model.swapping?.tab ?? model.selectedTab };
 
     case "TabSelected":
       return { ...model, selectedTab: msg.tab };
