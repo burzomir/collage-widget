@@ -9,16 +9,18 @@
   <body>
     <div id="app">
       <selection-element></selection-element>
-      <gallery-element></gallery-element>
-      <preview-element></preview-element>
       <tab-group-element id="tab-group">
-        <tab-element id="tab-1">
-          <tab-title-element>Tab 1</tab-title-element>
-          <tab-content-element><h1>Tab 1 content</h1></tab-content-element>
+        <tab-element id="gallery">
+          <tab-title-element>Gallery</tab-title-element>
+          <tab-content-element
+            ><gallery-element></gallery-element
+          ></tab-content-element>
         </tab-element>
-        <tab-element id="tab-2">
-          <tab-title-element>Tab 2</tab-title-element>
-          <tab-content-element><h2>Tab 2 content</h2></tab-content-element>
+        <tab-element id="preview">
+          <tab-title-element>Preview</tab-title-element>
+          <tab-content-element
+            ><preview-element></preview-element
+          ></tab-content-element>
         </tab-element>
       </tab-group-element>
     </div>
