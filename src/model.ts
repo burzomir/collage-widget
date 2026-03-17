@@ -11,6 +11,7 @@ export type Model = {
   swapping: { key: string; tab: Tab } | null;
   selectionLimit: number;
   selectedTab: Tab;
+  previewDataURL: string | null;
 };
 
 export type Msg =
@@ -21,21 +22,36 @@ export type Msg =
   | { type: "SwappingStarted"; id: string }
   | { type: "SwappingFinished"; id: string }
   | { type: "SwappingCancelled" }
-  | { type: "TabSelected"; tab: Tab };
+  | { type: "TabSelected"; tab: Tab }
+  | { type: "GotPreview"; dataURL: string | null };
 
 export function init(selectionLimit = 5): Model {
-  return { images: {}, selected: [], swapping: null, selectionLimit, selectedTab: Tab.Gallery };
+  return {
+    images: {},
+    selected: [],
+    swapping: null,
+    selectionLimit,
+    selectedTab: Tab.Gallery,
+    previewDataURL: null,
+  };
 }
 
 export function update(model: Model, msg: Msg): Model {
   switch (msg.type) {
     case "ImageSelected":
       if (model.selected.includes(msg.id)) return model;
-      if (model.selectionLimit !== null && model.selected.length >= model.selectionLimit) return model;
+      if (
+        model.selectionLimit !== null &&
+        model.selected.length >= model.selectionLimit
+      )
+        return model;
       return { ...model, selected: [...model.selected, msg.id] };
 
     case "ImageDeselected":
-      return { ...model, selected: model.selected.filter((id) => id !== msg.id) };
+      return {
+        ...model,
+        selected: model.selected.filter((id) => id !== msg.id),
+      };
 
     case "GotImages": {
       const added: Record<string, Image> = {};
@@ -46,12 +62,20 @@ export function update(model: Model, msg: Msg): Model {
     case "ImageDropped": {
       const without = model.selected.filter((id) => id !== msg.id);
       const index = Math.max(0, Math.min(msg.index, without.length));
-      const selected = [...without.slice(0, index), msg.id, ...without.slice(index)];
+      const selected = [
+        ...without.slice(0, index),
+        msg.id,
+        ...without.slice(index),
+      ];
       return { ...model, selected };
     }
 
     case "SwappingStarted":
-      return { ...model, swapping: { key: msg.id, tab: model.selectedTab }, selectedTab: Tab.Gallery };
+      return {
+        ...model,
+        swapping: { key: msg.id, tab: model.selectedTab },
+        selectedTab: Tab.Gallery,
+      };
 
     case "SwappingFinished": {
       if (model.swapping === null) return model;
@@ -66,9 +90,16 @@ export function update(model: Model, msg: Msg): Model {
     }
 
     case "SwappingCancelled":
-      return { ...model, swapping: null, selectedTab: model.swapping?.tab ?? model.selectedTab };
+      return {
+        ...model,
+        swapping: null,
+        selectedTab: model.swapping?.tab ?? model.selectedTab,
+      };
 
     case "TabSelected":
       return { ...model, selectedTab: msg.tab };
+
+    case "GotPreview":
+      return { ...model, previewDataURL: msg.dataURL };
   }
 }

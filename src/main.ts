@@ -3,10 +3,12 @@ import "./view/gallery";
 import "./view/selection";
 import "./view/preview";
 import "./view/appbar";
+import "./view/preview-renderer";
 import type { GalleryElement } from "./view/gallery";
 import type { SelectionElement } from "./view/selection";
 import type { PreviewElement } from "./view/preview";
 import type { AppBarElement } from "./view/appbar";
+import type { PreviewRendererElement } from "./view/preview-renderer";
 import "./style.css";
 import { GalleryEvent } from "./event";
 import { images } from "./data";
@@ -16,6 +18,9 @@ const selectionEl =
   document.querySelector<SelectionElement>("selection-element")!;
 const previewEl = document.querySelector<PreviewElement>("preview-element")!;
 const appBarEl = document.querySelector<AppBarElement>("appbar-element")!;
+const previewRendererEl = document.querySelector<PreviewRendererElement>(
+  "preview-renderer-element",
+)!;
 
 let model = init();
 
@@ -29,6 +34,7 @@ document.addEventListener("gallerymsg", (event) => {
   galleryEl.model = model;
   selectionEl.model = model;
   previewEl.model = model;
+  previewRendererEl.model = model;
   appBarEl.selectedTab = model.selectedTab;
 
   const urlParams = new URLSearchParams(window.location.search);
