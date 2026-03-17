@@ -250,7 +250,18 @@ tab-group-element {
 
 .tab-bar {
   display: flex;
-  justify-content: center;
+}
+
+.tab-bar button {
+  flex: 1;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0;
+}
+
+.tab-bar button[aria-selected="true"] {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .tab-content {
