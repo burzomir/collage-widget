@@ -1,5 +1,5 @@
 import { GalleryEvent } from "../event";
-import type { Model, Msg } from "../model";
+import { Tab, type Model, type Msg } from "../model";
 import { createTile } from "./tile";
 
 export class GalleryElement extends HTMLElement {
@@ -18,7 +18,13 @@ export class GalleryElement extends HTMLElement {
 
   private render(): void {
     if (!this._model) return;
-    const { images, selected } = this._model;
+    const { images, selected, selectedTab } = this._model;
+
+    if (selectedTab !== Tab.Gallery) {
+      this.style.display = "none";
+    } else {
+      this.style.display = "block";
+    }
 
     if (!this._container) {
       this._container = document.createElement("div");
@@ -58,7 +64,9 @@ export class GalleryElement extends HTMLElement {
       }
 
       const tile = this._tiles.get(image.id)!;
-      const checkbox = tile.querySelector<HTMLInputElement>("input.tile__checkbox")!;
+      const checkbox = tile.querySelector<HTMLInputElement>(
+        "input.tile__checkbox",
+      )!;
       checkbox.checked = selected.includes(image.id);
       this._container.appendChild(tile);
     }
