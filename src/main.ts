@@ -2,6 +2,7 @@ import { init, update } from "./model";
 import "./view/gallery";
 import "./view/selection";
 import "./view/preview";
+import "./view/tabs";
 import type { GalleryElement } from "./view/gallery";
 import type { SelectionElement } from "./view/selection";
 import type { PreviewElement } from "./view/preview";
