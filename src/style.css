@@ -1,6 +1,7 @@
 :root {
   --app-bar-height: 56px;
   --selection-height: 136px;
+  --gallery-gap: 8px;
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -45,8 +46,10 @@ body {
 gallery-element {
   flex: 1;
   overflow-y: auto;
-  padding-top: var(--selection-height);
-  padding-bottom: var(--app-bar-height);
+  padding-top: calc(var(--selection-height) + var(--gallery-gap));
+  padding-bottom: calc(var(--app-bar-height) + var(--gallery-gap));
+  padding-left: var(--gallery-gap);
+  padding-right: var(--gallery-gap);
 }
 
 appbar-element {
@@ -91,7 +94,7 @@ appbar-element button[aria-selected="true"] {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   grid-template-rows: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 8px;
+  gap: var(--gallery-gap);
 }
 
 img {
