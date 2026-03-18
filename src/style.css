@@ -148,7 +148,7 @@ selection-element {
   justify-content: safe center;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 8px 16px;
+  padding: 8px var(--gallery-gap);
   backdrop-filter: blur(16px) saturate(180%);
   -webkit-backdrop-filter: blur(16px) saturate(180%);
   background: rgba(30, 30, 40, 0.45);
@@ -400,4 +400,15 @@ tab-group-element {
 appbar-element download-button-element button:disabled {
   opacity: 0.35;
   cursor: not-allowed;
+}
+
+/* Hidden scrollbars */
+selection-element,
+gallery-element {
+  scrollbar-width: none;
+}
+
+selection-element::-webkit-scrollbar,
+gallery-element::-webkit-scrollbar {
+  display: none;
 }
