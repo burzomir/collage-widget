@@ -69,6 +69,77 @@ export class SelectionElement extends HTMLElement {
           this._dragFromPill = true;
         });
 
+        let _touchDragTarget: HTMLDivElement | null = null;
+        let _touchGhost: HTMLDivElement | null = null;
+        let _touchOffsetX = 0;
+        let _touchOffsetY = 0;
+
+        pill.addEventListener("touchstart", (e) => {
+          e.preventDefault();
+          wrapper.classList.add("selection__item--dragging");
+
+          const touch = e.touches[0];
+          const ghost = wrapper.cloneNode(true) as HTMLDivElement;
+          const rect = wrapper.getBoundingClientRect();
+          _touchOffsetX = touch.clientX - rect.left;
+          _touchOffsetY = touch.clientY - rect.top;
+          ghost.style.cssText = `
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            width: ${rect.width}px;
+            height: ${rect.height}px;
+            left: ${rect.left}px;
+            top: ${rect.top}px;
+            opacity: 0.8;
+            transform: scale(1.05);
+            transition: none;
+          `;
+          document.body.appendChild(ghost);
+          _touchGhost = ghost;
+        }, { passive: false });
+
+        pill.addEventListener("touchmove", (e) => {
+          e.preventDefault();
+          const touch = e.touches[0];
+
+          if (_touchGhost) {
+            _touchGhost.style.left = `${touch.clientX - _touchOffsetX}px`;
+            _touchGhost.style.top = `${touch.clientY - _touchOffsetY}px`;
+            _touchGhost.style.display = "none";
+          }
+          const el = document.elementFromPoint(touch.clientX, touch.clientY);
+          if (_touchGhost) _touchGhost.style.display = "";
+          const target = el?.closest(".selection__item") as HTMLDivElement | null;
+          if (_touchDragTarget && _touchDragTarget !== target) {
+            _touchDragTarget.classList.remove("selection__item--dragging");
+          }
+          if (target && target !== wrapper) {
+            target.classList.add("selection__item--dragging");
+            _touchDragTarget = target;
+          } else {
+            _touchDragTarget = null;
+          }
+        }, { passive: false });
+
+        pill.addEventListener("touchend", () => {
+          wrapper.classList.remove("selection__item--dragging");
+          _touchGhost?.remove();
+          _touchGhost = null;
+
+          if (_touchDragTarget) {
+            _touchDragTarget.classList.remove("selection__item--dragging");
+            if (this._model) {
+              const targetId = [...this._wrappers.entries()].find(([, w]) => w === _touchDragTarget)?.[0];
+              if (targetId !== undefined) {
+                const targetIndex = this._model.selected.indexOf(targetId);
+                this.dispatchEvent(new GalleryEvent({ type: "ImageDropped", id, index: targetIndex }));
+              }
+            }
+            _touchDragTarget = null;
+          }
+        });
+
         const btn = document.createElement("button");
         btn.className = "selection__remove";
         btn.textContent = "✕";
