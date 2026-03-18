@@ -1,4 +1,5 @@
 :root {
+  --app-bar-height: 56px;
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -43,6 +44,45 @@ body {
 gallery-element {
   flex: 1;
   overflow-y: auto;
+  padding-bottom: var(--app-bar-height);
+}
+
+appbar-element {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--app-bar-height);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  background: rgba(30, 30, 40, 0.45);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+appbar-element button {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+appbar-element button:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+appbar-element button[aria-selected="true"] {
+  background: rgba(100, 108, 255, 0.35);
+  border-color: rgba(100, 108, 255, 0.6);
+  color: rgba(255, 255, 255, 1);
 }
 
 .gallery {
