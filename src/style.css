@@ -294,6 +294,9 @@ preview-element {
   flex-direction: column;
   flex: 1;
   min-height: 0;
+  padding-top: calc(var(--selection-height) + var(--gallery-gap));
+  padding-bottom: calc(var(--app-bar-height) + var(--gallery-gap));
+  box-sizing: border-box;
 }
 
 tab-group-element {
