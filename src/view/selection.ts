@@ -73,9 +73,24 @@ export class SelectionElement extends HTMLElement {
         let _touchGhost: HTMLDivElement | null = null;
         let _touchOffsetX = 0;
         let _touchOffsetY = 0;
+        let _scrollRaf: number | null = null;
+
+        const stopScroll = () => {
+          if (_scrollRaf !== null) { cancelAnimationFrame(_scrollRaf); _scrollRaf = null; }
+        };
+
+        const startScroll = (speed: number) => {
+          stopScroll();
+          const tick = () => {
+            this.scrollLeft += speed;
+            _scrollRaf = requestAnimationFrame(tick);
+          };
+          _scrollRaf = requestAnimationFrame(tick);
+        };
 
         pill.addEventListener("touchstart", (e) => {
           e.preventDefault();
+          stopScroll();
           wrapper.classList.add("selection__item--dragging");
 
           const touch = e.touches[0];
@@ -108,6 +123,20 @@ export class SelectionElement extends HTMLElement {
             _touchGhost.style.top = `${touch.clientY - _touchOffsetY}px`;
             _touchGhost.style.display = "none";
           }
+
+          const containerRect = this.getBoundingClientRect();
+          const EDGE = 60;
+          const distLeft = touch.clientX - containerRect.left;
+          const distRight = containerRect.right - touch.clientX;
+
+          if (distLeft < EDGE) {
+            startScroll(-Math.round((1 - distLeft / EDGE) * 12));
+          } else if (distRight < EDGE) {
+            startScroll(Math.round((1 - distRight / EDGE) * 12));
+          } else {
+            stopScroll();
+          }
+
           const el = document.elementFromPoint(touch.clientX, touch.clientY);
           if (_touchGhost) _touchGhost.style.display = "";
           const target = el?.closest(".selection__item") as HTMLDivElement | null;
@@ -123,6 +152,7 @@ export class SelectionElement extends HTMLElement {
         }, { passive: false });
 
         pill.addEventListener("touchend", () => {
+          stopScroll();
           wrapper.classList.remove("selection__item--dragging");
           _touchGhost?.remove();
           _touchGhost = null;
