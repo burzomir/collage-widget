@@ -35,7 +35,7 @@ document.addEventListener("gallerymsg", (event) => {
   selectionEl.model = model;
   previewEl.model = model;
   previewRendererEl.model = model;
-  appBarEl.selectedTab = model.selectedTab;
+  appBarEl.model = model;
 
   const urlParams = new URLSearchParams(window.location.search);
   if (model.selected.length > 0) {

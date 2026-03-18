@@ -1,17 +1,18 @@
 import { Tab } from "../model";
+import type { Model } from "../model";
 import { GalleryEvent } from "../event";
+import "./download-button";
+import type { DownloadButtonElement } from "./download-button";
 
 export class AppBarElement extends HTMLElement {
   private _buttons: Map<Tab, HTMLButtonElement> = new Map();
   private _selectedTab: Tab | null = null;
+  private _downloadBtn: DownloadButtonElement | null = null;
 
-  get selectedTab(): Tab | null {
-    return this._selectedTab;
-  }
-
-  set selectedTab(tab: Tab | null) {
-    this._selectedTab = tab;
+  set model(model: Model) {
+    this._selectedTab = model.selectedTab;
     this._updateSelected();
+    if (this._downloadBtn) this._downloadBtn.model = model;
   }
 
   connectedCallback() {
@@ -31,6 +32,14 @@ export class AppBarElement extends HTMLElement {
       this.appendChild(btn);
     }
     this._updateSelected();
+
+    const separator = document.createElement("span");
+    separator.className = "appbar-separator";
+    this.appendChild(separator);
+
+    const downloadBtn = document.createElement("download-button-element");
+    this._downloadBtn = downloadBtn;
+    this.appendChild(downloadBtn);
   }
 
   private _updateSelected(): void {

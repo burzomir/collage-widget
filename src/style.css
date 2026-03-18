@@ -374,3 +374,15 @@ tab-group-element {
   opacity: 1;
   background: #646cff;
 }
+
+.appbar-separator {
+  width: 1px;
+  height: 60%;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 4px;
+}
+
+appbar-element download-button-element button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
