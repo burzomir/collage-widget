@@ -1,15 +1,26 @@
 import { GalleryEvent } from "../event";
 import type { Model } from "../model";
 
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    document.dispatchEvent(new GalleryEvent({ type: "SwappingCancelled" }));
-  }
-});
-
 export class SelectionElement extends HTMLElement {
   private _model: Model | null = null;
   private _wrappers: Map<string, HTMLDivElement> = new Map();
+  private _onKeydown: ((e: KeyboardEvent) => void) | null = null;
+
+  connectedCallback() {
+    this._onKeydown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        this.dispatchEvent(new GalleryEvent({ type: "SwappingCancelled" }));
+      }
+    };
+    document.addEventListener("keydown", this._onKeydown);
+  }
+
+  disconnectedCallback() {
+    if (this._onKeydown) {
+      document.removeEventListener("keydown", this._onKeydown);
+      this._onKeydown = null;
+    }
+  }
   private _itemsContainer: HTMLDivElement | null = null;
   private _dragFromPill = false;
 

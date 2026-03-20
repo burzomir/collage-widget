@@ -26,7 +26,7 @@ export class AppBarElement extends HTMLElement {
       btn.textContent = tab.charAt(0).toUpperCase() + tab.slice(1);
       btn.setAttribute("aria-selected", "false");
       btn.addEventListener("click", () => {
-        document.dispatchEvent(new GalleryEvent({ type: "TabSelected", tab }));
+        this.dispatchEvent(new GalleryEvent({ type: "TabSelected", tab }));
       });
       this._buttons.set(tab, btn);
       this.appendChild(btn);
