@@ -20,7 +20,7 @@ export class CollageWidgetElement extends HTMLElement {
   private _previewEl: PreviewElement | null = null;
   private _appBarEl: AppBarElement | null = null;
   private _previewRendererEl: PreviewRendererElement | null = null;
-  private _onMsg: ((e: Event) => void) | null = null;
+  private _onMsg: ((e: GalleryEvent) => void) | null = null;
 
   connectedCallback() {
     this.innerHTML = `
@@ -40,8 +40,8 @@ export class CollageWidgetElement extends HTMLElement {
       "preview-renderer-element",
     );
 
-    this._onMsg = (event: Event) => {
-      const msg = (event as GalleryEvent).detail;
+    this._onMsg = (event: GalleryEvent) => {
+      const msg = event.detail;
       this._model = update(this._model, msg);
       this._push();
     };
