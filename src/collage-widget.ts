@@ -14,46 +14,45 @@ import type { PreviewRendererElement } from "./view/preview-renderer";
 import type { Image } from "./model";
 
 export class CollageWidgetElement extends HTMLElement {
-  private _model: Model = init();
-  private _galleryEl: GalleryElement | null = null;
-  private _selectionEl: SelectionElement | null = null;
-  private _previewEl: PreviewElement | null = null;
-  private _appBarEl: AppBarElement | null = null;
-  private _previewRendererEl: PreviewRendererElement | null = null;
-  private _onMsg: ((e: GalleryEvent) => void) | null = null;
+  private model: Model = init();
+  private gallery: GalleryElement | null = null;
+  private selection: SelectionElement | null = null;
+  private preview: PreviewElement | null = null;
+  private appBar: AppBarElement | null = null;
+  private previewRenderer: PreviewRendererElement | null = null;
+  private galleryMsgHandler: ((e: GalleryEvent) => void) | null = null;
 
   connectedCallback() {
-    this.innerHTML = `
-      <appbar-element></appbar-element>
-      <gallery-element></gallery-element>
-      <selection-element></selection-element>
-      <preview-element></preview-element>
-      <preview-renderer-element></preview-renderer-element>
-    `;
+    if (!this.galleryMsgHandler) {
+      this.innerHTML = `
+        <appbar-element></appbar-element>
+        <gallery-element></gallery-element>
+        <selection-element></selection-element>
+        <preview-element></preview-element>
+        <preview-renderer-element></preview-renderer-element>
+      `;
 
-    this._galleryEl = this.querySelector<GalleryElement>("gallery-element");
-    this._selectionEl =
-      this.querySelector<SelectionElement>("selection-element");
-    this._previewEl = this.querySelector<PreviewElement>("preview-element");
-    this._appBarEl = this.querySelector<AppBarElement>("appbar-element");
-    this._previewRendererEl = this.querySelector<PreviewRendererElement>(
-      "preview-renderer-element",
-    );
+      this.gallery = this.querySelector("gallery-element");
+      this.selection = this.querySelector("selection-element");
+      this.preview = this.querySelector("preview-element");
+      this.appBar = this.querySelector("appbar-element");
+      this.previewRenderer = this.querySelector("preview-renderer-element");
 
-    this._onMsg = (event: GalleryEvent) => {
-      const msg = event.detail;
-      this._model = update(this._model, msg);
-      this._push();
-    };
+      this.galleryMsgHandler = (event: GalleryEvent) => {
+        const msg = event.detail;
+        this.model = update(this.model, msg);
+        this.updateModel();
+      };
+    }
 
-    this.addEventListener("gallerymsg", this._onMsg);
-    this._push();
+    this.addEventListener("gallerymsg", this.galleryMsgHandler);
+    this.updateModel();
   }
 
   disconnectedCallback() {
-    if (this._onMsg) {
-      this.removeEventListener("gallerymsg", this._onMsg);
-      this._onMsg = null;
+    if (this.galleryMsgHandler) {
+      this.removeEventListener("gallerymsg", this.galleryMsgHandler);
+      this.galleryMsgHandler = null;
     }
   }
 
@@ -68,16 +67,16 @@ export class CollageWidgetElement extends HTMLElement {
   }
 
   get selected() {
-    return this._model.selected.slice(0);
+    return this.model.selected.slice(0);
   }
 
-  private _push(): void {
-    const m = this._model;
-    if (this._galleryEl) this._galleryEl.model = m;
-    if (this._selectionEl) this._selectionEl.model = m;
-    if (this._previewEl) this._previewEl.model = m;
-    if (this._previewRendererEl) this._previewRendererEl.model = m;
-    if (this._appBarEl) this._appBarEl.model = m;
+  private updateModel(): void {
+    const m = this.model;
+    if (this.gallery) this.gallery.model = m;
+    if (this.selection) this.selection.model = m;
+    if (this.preview) this.preview.model = m;
+    if (this.previewRenderer) this.previewRenderer.model = m;
+    if (this.appBar) this.appBar.model = m;
   }
 }
 

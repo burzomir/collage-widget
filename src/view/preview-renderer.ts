@@ -66,3 +66,9 @@ export class PreviewRendererElement extends HTMLElement {
 }
 
 customElements.define("preview-renderer-element", PreviewRendererElement);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "preview-renderer-element": PreviewRendererElement;
+  }
+}

@@ -17,3 +17,9 @@ export class PreviewElement extends HTMLElement {
 }
 
 customElements.define("preview-element", PreviewElement);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "preview-element": PreviewElement;
+  }
+}

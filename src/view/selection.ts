@@ -240,3 +240,9 @@ export class SelectionElement extends HTMLElement {
 }
 
 customElements.define("selection-element", SelectionElement);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "selection-element": SelectionElement;
+  }
+}

@@ -74,3 +74,9 @@ export class GalleryElement extends HTMLElement {
 }
 
 customElements.define("gallery-element", GalleryElement);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "gallery-element": GalleryElement;
+  }
+}
