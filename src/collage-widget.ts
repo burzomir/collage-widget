@@ -25,11 +25,11 @@ export class CollageWidgetElement extends HTMLElement {
   connectedCallback() {
     if (!this.galleryMsgHandler) {
       this.innerHTML = `
-        <appbar-element></appbar-element>
-        <gallery-element></gallery-element>
-        <selection-element></selection-element>
-        <preview-element></preview-element>
-        <preview-renderer-element></preview-renderer-element>
+      <selection-element></selection-element>
+      <gallery-element></gallery-element>
+      <preview-element></preview-element>
+      <preview-renderer-element></preview-renderer-element>
+      <appbar-element></appbar-element>
       `;
 
       this.gallery = this.querySelector("gallery-element");
