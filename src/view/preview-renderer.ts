@@ -1,5 +1,5 @@
 import type { Model } from "../model";
-import { GalleryEvent } from "../event";
+import { gotPreview } from "../event";
 
 export class PreviewRendererElement extends HTMLElement {
   private _model: Model | null = null;
@@ -25,7 +25,7 @@ export class PreviewRendererElement extends HTMLElement {
       .map((id) => model.images[id])
       .filter(Boolean);
     if (imageItems.length === 0) {
-      this.dispatchEvent(new GalleryEvent({ type: "GotPreview", dataURL: null }));
+      this.dispatchEvent(gotPreview(null));
       return;
     }
 
@@ -61,7 +61,7 @@ export class PreviewRendererElement extends HTMLElement {
     }
 
     const dataURL = canvas.toDataURL("image/png");
-    this.dispatchEvent(new GalleryEvent({ type: "GotPreview", dataURL }));
+    this.dispatchEvent(gotPreview(dataURL));
   }
 }
 

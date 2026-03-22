@@ -1,6 +1,6 @@
 import { Tab } from "../model";
 import type { Model } from "../model";
-import { GalleryEvent } from "../event";
+import { tabSelected } from "../event";
 import "./download-button";
 import type { DownloadButtonElement } from "./download-button";
 
@@ -26,7 +26,7 @@ export class AppBarElement extends HTMLElement {
       btn.textContent = tab.charAt(0).toUpperCase() + tab.slice(1);
       btn.setAttribute("aria-selected", "false");
       btn.addEventListener("click", () => {
-        this.dispatchEvent(new GalleryEvent({ type: "TabSelected", tab }));
+        this.dispatchEvent(tabSelected(tab));
       });
       this._buttons.set(tab, btn);
       this.appendChild(btn);

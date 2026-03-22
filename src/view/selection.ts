@@ -23,7 +23,7 @@
  * - Each item is an ARIA `group` with a positional label ("Image N of M").
  * - A live region announces reorder and swap operations to screen readers.
  */
-import { GalleryEvent } from "../event";
+import { imageDeselected, reorderingStarted, reorderingStopped, reorderingCancelled, swappingStarted, swappingCancelled } from "../event";
 import type { Image, Model } from "../model";
 
 class SelectionItemElement extends HTMLElement {
@@ -59,26 +59,26 @@ class SelectionItemElement extends HTMLElement {
     this.setAttribute("aria-describedby", tooltipId);
 
     this.querySelector(".selection__swap")!.addEventListener("click", () => {
-      if (this._image) this.dispatchEvent(new GalleryEvent({ type: "SwappingStarted", id: this._image.id }));
+      if (this._image) this.dispatchEvent(swappingStarted(this._image.id));
     });
 
     this.querySelector(".selection__reorder")!.addEventListener("click", () => {
       if (!this._image) return;
       if (this.classList.contains("selection__item--reordering")) {
-        this.dispatchEvent(new GalleryEvent({ type: "ReorderingStopped", index: this._index }));
+        this.dispatchEvent(reorderingStopped(this._index));
       } else {
-        this.dispatchEvent(new GalleryEvent({ type: "ReorderingStarted", id: this._image.id }));
+        this.dispatchEvent(reorderingStarted(this._image.id));
       }
     });
 
     this.querySelector(".selection__remove")!.addEventListener("click", () => {
-      if (this._image) this.dispatchEvent(new GalleryEvent({ type: "ImageDeselected", id: this._image.id }));
+      if (this._image) this.dispatchEvent(imageDeselected(this._image.id));
     });
 
     this.addEventListener("click", () => {
       if (this.classList.contains("selection__item--reordering")) return;
       if (!this._reorderingActive) return;
-      this.dispatchEvent(new GalleryEvent({ type: "ReorderingStopped", index: this._index }));
+      this.dispatchEvent(reorderingStopped(this._index));
     });
 
     this.addEventListener("keydown", (event: KeyboardEvent) => {
@@ -202,8 +202,8 @@ export class SelectionElement extends HTMLElement {
       } else if (event.key === "Escape") {
         this._swappingCancelled = true;
         this._reorderingCancelled = true;
-        this.dispatchEvent(new GalleryEvent({ type: "SwappingCancelled" }));
-        this.dispatchEvent(new GalleryEvent({ type: "ReorderingCancelled" }));
+        this.dispatchEvent(swappingCancelled());
+        this.dispatchEvent(reorderingCancelled());
       }
     };
 
@@ -213,16 +213,16 @@ export class SelectionElement extends HTMLElement {
       const currentIndex = this._model.selected.indexOf(id);
 
       if (event.key === "ArrowLeft" && currentIndex > 0) {
-        this.dispatchEvent(new GalleryEvent({ type: "ReorderingStopped", index: currentIndex - 1 }));
-        this.dispatchEvent(new GalleryEvent({ type: "ReorderingStarted", id }));
+        this.dispatchEvent(reorderingStopped(currentIndex - 1));
+        this.dispatchEvent(reorderingStarted(id));
       } else if (event.key === "ArrowRight" && currentIndex < this._model.selected.length - 1) {
-        this.dispatchEvent(new GalleryEvent({ type: "ReorderingStopped", index: currentIndex + 1 }));
-        this.dispatchEvent(new GalleryEvent({ type: "ReorderingStarted", id }));
+        this.dispatchEvent(reorderingStopped(currentIndex + 1));
+        this.dispatchEvent(reorderingStarted(id));
       } else if (event.key === " ") {
-        this.dispatchEvent(new GalleryEvent({ type: "ReorderingStopped", index: currentIndex }));
+        this.dispatchEvent(reorderingStopped(currentIndex));
       } else if (event.key === "Escape") {
         this._reorderingCancelled = true;
-        this.dispatchEvent(new GalleryEvent({ type: "ReorderingCancelled" }));
+        this.dispatchEvent(reorderingCancelled());
       }
     };
 

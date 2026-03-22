@@ -11,7 +11,7 @@ const selectedFromUrl =
   params.get("selected")?.split(",").filter(Boolean) ?? [];
 widget.selected = selectedFromUrl;
 
-widget.addEventListener("gallerymsg", () => {
+widget.addEventListener("collagewidgetmsg", () => {
   const urlParams = new URLSearchParams(window.location.search);
   const selected = widget.selected;
   if (selected.length > 0) {

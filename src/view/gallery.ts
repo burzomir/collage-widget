@@ -1,5 +1,5 @@
-import { GalleryEvent } from "../event";
-import { Tab, type Model, type Msg } from "../model";
+import { imageSelected, imageDeselected, swappingFinished } from "../event";
+import { Tab, type Model } from "../model";
 import { createTile } from "./tile";
 
 export class GalleryElement extends HTMLElement {
@@ -49,15 +49,13 @@ export class GalleryElement extends HTMLElement {
           key: image.id,
           name: "gallery",
           onChange: (key, checked) => {
-            let msg: Msg;
             if (this._model?.swapping) {
-              msg = { type: "SwappingFinished", id: key };
+              this.dispatchEvent(swappingFinished(key));
             } else if (checked) {
-              msg = { type: "ImageSelected", id: key };
+              this.dispatchEvent(imageSelected(key));
             } else {
-              msg = { type: "ImageDeselected", id: key };
+              this.dispatchEvent(imageDeselected(key));
             }
-            this.dispatchEvent(new GalleryEvent(msg));
           },
         });
         this._tiles.set(image.id, tile);
