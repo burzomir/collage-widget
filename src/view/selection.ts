@@ -178,6 +178,7 @@ export class SelectionElement extends HTMLElement {
   private _prevSwapping: string | null = null;
   private _swappingCancelled = false;
   private _announceFrameId: number | null = null;
+  private _swappingIndex: number = -1;
 
   connectedCallback() {
     this._liveRegion = document.createElement("div");
@@ -319,13 +320,20 @@ export class SelectionElement extends HTMLElement {
     if (this._prevSwapping === null && currentSwapping !== null) {
       const image = images[currentSwapping];
       if (image) {
-        this.announce(`Swapping ${image.label}. Go to gallery to pick a replacement.`);
+        this.announce(`Swapping ${image.label}. Go to gallery to pick a replacement, or press Escape to cancel.`);
       }
     } else if (this._prevSwapping !== null && currentSwapping === null) {
       if (this._swappingCancelled) {
         this.announce("Swap cancelled");
       } else {
-        this.announce("Swap complete");
+        const oldImage = images[this._prevSwapping];
+        const newKey = selected[this._swappingIndex];
+        const newImage = newKey ? images[newKey] : null;
+        if (oldImage && newImage) {
+          this.announce(`Swap complete, replaced ${oldImage.label} with ${newImage.label}`);
+        } else {
+          this.announce("Swap complete");
+        }
       }
     }
 
@@ -333,11 +341,20 @@ export class SelectionElement extends HTMLElement {
     this._prevSwapping = currentSwapping;
     this._reorderingCancelled = false;
     this._swappingCancelled = false;
+    if (currentSwapping === null) {
+      this._swappingIndex = -1;
+    }
   }
 
   private render(): void {
     if (!this._model) return;
     const { images, selected, swapping, reordering } = this._model;
+
+    if (swapping && this._swappingIndex === -1) {
+      this._swappingIndex = selected.indexOf(swapping.key);
+    }
+
+    const swapJustEnded = !swapping && this._swappingIndex !== -1;
 
     const focusedElement = this.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     let focusedIndex = -1;
@@ -393,6 +410,15 @@ export class SelectionElement extends HTMLElement {
     const hasFocus = items.some(item => item === document.activeElement || item.contains(document.activeElement));
     if (!hasFocus) {
       items.forEach((item, i) => { item.tabIndex = i === 0 ? 0 : -1; });
+    }
+
+    if (swapJustEnded) {
+      const targetIndex = Math.min(this._swappingIndex, items.length - 1);
+      if (targetIndex >= 0 && items[targetIndex]) {
+        items[targetIndex].tabIndex = 0;
+        const swapButton = items[targetIndex].querySelector<HTMLElement>(".selection__swap");
+        (swapButton ?? items[targetIndex]).focus();
+      }
     }
   }
 }

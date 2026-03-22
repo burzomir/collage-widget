@@ -50,6 +50,8 @@ gallery-element {
   padding-bottom: calc(var(--app-bar-height) + var(--gallery-gap));
   padding-left: var(--gallery-gap);
   padding-right: var(--gallery-gap);
+  scroll-padding-top: calc(var(--selection-height) + var(--gallery-gap));
+  scroll-padding-bottom: calc(var(--app-bar-height) + var(--gallery-gap));
 }
 
 appbar-element {
@@ -357,6 +359,11 @@ tab-group-element {
 .tile__checkbox:checked ~ .tile__checkmark {
   opacity: 1;
   background: #646cff;
+}
+
+.tile--disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .appbar-separator {
