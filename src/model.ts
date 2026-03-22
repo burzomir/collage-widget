@@ -1,4 +1,4 @@
-export type Image = { id: string; url: string };
+export type Image = { id: string; url: string; label: string; description: string };
 
 export enum Tab {
   Gallery = "gallery",
@@ -9,6 +9,7 @@ export type Model = {
   images: Record<string, Image>;
   selected: string[];
   swapping: { key: string; tab: Tab } | null;
+  reordering: string | null;
   selectionLimit: number;
   selectedTab: Tab;
   previewDataURL: string | null;
@@ -17,8 +18,10 @@ export type Model = {
 export type Msg =
   | { type: "ImageSelected"; id: string }
   | { type: "ImageDeselected"; id: string }
-  | { type: "GotImages"; images: { id: string; url: string }[] }
-  | { type: "ImageDropped"; id: string; index: number }
+  | { type: "GotImages"; images: Image[] }
+  | { type: "ReorderingStarted"; id: string }
+  | { type: "ReorderingStopped"; index: number }
+  | { type: "ReorderingCancelled" }
   | { type: "SwappingStarted"; id: string }
   | { type: "SwappingFinished"; id: string }
   | { type: "SwappingCancelled" }
@@ -30,6 +33,7 @@ export function init(selectionLimit = 5): Model {
     images: {},
     selected: [],
     swapping: null,
+    reordering: null,
     selectionLimit,
     selectedTab: Tab.Gallery,
     previewDataURL: null,
@@ -59,16 +63,20 @@ export function update(model: Model, msg: Msg): Model {
       return { ...model, images: { ...model.images, ...added } };
     }
 
-    case "ImageDropped": {
-      const without = model.selected.filter((id) => id !== msg.id);
+    case "ReorderingStarted":
+      return { ...model, reordering: msg.id };
+
+    case "ReorderingStopped": {
+      if (model.reordering === null) return model;
+      const id = model.reordering;
+      const without = model.selected.filter((i) => i !== id);
       const index = Math.max(0, Math.min(msg.index, without.length));
-      const selected = [
-        ...without.slice(0, index),
-        msg.id,
-        ...without.slice(index),
-      ];
-      return { ...model, selected };
+      const selected = [...without.slice(0, index), id, ...without.slice(index)];
+      return { ...model, selected, reordering: null };
     }
+
+    case "ReorderingCancelled":
+      return { ...model, reordering: null };
 
     case "SwappingStarted":
       return {
