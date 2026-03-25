@@ -19,8 +19,9 @@
  * - During reorder mode, arrow keys move the item; Enter confirms, Escape cancels.
  *
  * ## Accessibility
- * - The component uses an ARIA `toolbar` role with a "Selected images" label.
- * - Each item is an ARIA `group` with a positional label ("Image N of M").
+ * - The component uses an ARIA `list` role with a "Selected images" label.
+ * - Each item is a `listitem` with a positional label ("Image N of M").
+ * - Each item's action buttons (swap, reorder, remove) are direct children of the listitem.
  * - A live region announces reorder and swap operations to screen readers.
  */
 import { imageDeselected, reorderingStarted, reorderingStopped, reorderingCancelled, swappingStarted, swappingCancelled } from "../event";
@@ -40,13 +41,13 @@ class SelectionItemElement extends HTMLElement {
     if (this._initialized) return;
     this._initialized = true;
 
-    this.setAttribute("role", "group");
+    this.setAttribute("role", "listitem");
     this.tabIndex = -1;
 
     const tooltipId = `tooltip-${Math.random().toString(36).slice(2)}`;
     this.innerHTML = `
       <img class="selection__img" alt="" aria-hidden="true" />
-      <div role="tooltip" id="${tooltipId}" class="visually-hidden"></div>
+      <div role="tooltip" id="${tooltipId}" class="visually-hidden" aria-hidden="true"></div>
       <div class="selection__buttons">
         <button class="selection__swap" tabindex="-1" aria-label="Swap">⇅</button>
         <button class="selection__reorder" tabindex="-1" aria-label="Reorder">⇄</button>
@@ -227,7 +228,7 @@ export class SelectionElement extends HTMLElement {
       }
     };
 
-    this.setAttribute("role", "toolbar");
+    this.setAttribute("role", "list");
     this.setAttribute("aria-label", "Selected images");
     this.enterNavigationMode();
 
