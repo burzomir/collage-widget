@@ -5,6 +5,8 @@ handful, arrange them, and export the result as a single collage PNG.
 
 No runtime dependencies — just TypeScript + native Web Components, built with Vite.
 
+**Live demo:** https://burzomir.github.io/collage-widget
+
 ![Collage widget screenshot](widget.png)
 
 ## Quick start
