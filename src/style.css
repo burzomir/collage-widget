@@ -189,6 +189,15 @@ selection-element {
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
+.selection__empty {
+  align-self: center;
+  margin: 0;
+}
+
+.selection__empty[hidden] {
+  display: none;
+}
+
 selection-item-element {
   position: relative;
   flex-shrink: 0;

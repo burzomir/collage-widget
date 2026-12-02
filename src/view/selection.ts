@@ -173,6 +173,7 @@ export class SelectionElement extends HTMLElement {
   private _reorderingHandler: ((e: KeyboardEvent) => void) | null = null;
   private _activeHandler: ((e: KeyboardEvent) => void) | null = null;
   private _liveRegion!: HTMLDivElement;
+  private emptyMessage!: HTMLParagraphElement;
 
   private _prevReordering: string | null = null;
   private _reorderingCancelled = false;
@@ -187,6 +188,11 @@ export class SelectionElement extends HTMLElement {
     this._liveRegion.setAttribute("aria-atomic", "true");
     this._liveRegion.classList.add("visually-hidden");
     this.appendChild(this._liveRegion);
+
+    this.emptyMessage = document.createElement("p");
+    this.emptyMessage.className = "selection__empty";
+    this.emptyMessage.textContent = "Select photos from the gallery to create a collage.";
+    this.appendChild(this.emptyMessage);
 
     this._navigationHandler = (event: KeyboardEvent) => {
       const items = Array.from(this.querySelectorAll<HTMLElement>("selection-item-element"));
@@ -228,8 +234,6 @@ export class SelectionElement extends HTMLElement {
       }
     };
 
-    this.setAttribute("role", "list");
-    this.setAttribute("aria-label", "Selected images");
     this.enterNavigationMode();
 
     if (this._model) this.render();
@@ -350,6 +354,16 @@ export class SelectionElement extends HTMLElement {
   private render(): void {
     if (!this._model) return;
     const { images, selected, swapping, reordering } = this._model;
+
+    const empty = selected.length === 0;
+    this.emptyMessage.hidden = !empty;
+    if (empty) {
+      this.removeAttribute("role");
+      this.removeAttribute("aria-label");
+    } else {
+      this.setAttribute("role", "list");
+      this.setAttribute("aria-label", "Selected images");
+    }
 
     if (swapping && this._swappingIndex === -1) {
       this._swappingIndex = selected.indexOf(swapping.key);
